@@ -111,3 +111,42 @@ input:focus-visible {
 .pied {
   font-size: 0.9rem;
 }
+
+/*Liste des musées*/
+a {
+  font-weight: bold;
+  color: var(--couleur-texte);
+  border-radius: 5px;
+  padding: 3px;
+}
+
+a:hover{
+  background-color: rgb(231, 225, 225);
+  transition: background-color 0.3s;
+}
+
+a:focus-visible{
+  outline: 3px solid #76a7eb;   
+  outline-offset: 3px;
+}
+
+/*En-tete qui se glisse*/
+.entete{
+  background-color: var(--couleur-fond);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/*Liste déroulante*/
+#departement{
+
+  font-size: 17px;
+  border-radius: 5px;
+  font-weight: bold;
+  background-color: rgb(231, 225, 225);
+}
+
+.liste a{
+
+}
