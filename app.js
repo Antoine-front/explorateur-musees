@@ -2,7 +2,7 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { MUSEUMS } from './data/musees-bretagne.js';
-import { museumLabel, searchMuseums, filterByDepartment } from './logic.js';
+import { searchMuseums, filterByDepartment } from './logic.js';
 
 // On récupère les éléments HTML qui afficheront les résultats et les informations.
 const summary = document.querySelector('#resume');
@@ -10,6 +10,7 @@ const list = document.querySelector('#liste');
 const searchForm = document.querySelector('#recherche');
 const searchInput = document.querySelector('#champ-recherche');
 const searchMessage = document.querySelector('#erreur-recherche');
+const clearSearchButton = document.querySelector('#effacer-recherche');
 const departmentSelect = document.querySelector('#departement');
 const imageDialog = document.querySelector('#image-dialog');
 const museumName = document.querySelector('#museum-name');
@@ -45,17 +46,13 @@ function renderMuseums(museums) {
   for (const museum of museums) {
     // On crée une ligne de liste pour le musée.
     const item = document.createElement('li');
-    item.textContent = museumLabel(museum) + ' ';
 
-    // On crée le lien permettant d'afficher les informations du musée.
-    const imageLink = document.createElement('a');
-    imageLink.href = 'img/musee.jpg';
-    imageLink.textContent = "Plus d'informations";
-    imageLink.classList.add('info');
+    // Le nom du musée ouvre sa fenêtre de détails.
+    const museumLink = document.createElement('a');
+    museumLink.href = '#';
+    museumLink.textContent = `${museum.Nom_officiel} - ${museum.Ville}`;
 
-    // Lors d'un clic, on ouvre une fenêtre avec les détails du musée.
-    imageLink.addEventListener('click', (event) => {
-      // On empêche le lien de changer de page.
+    museumLink.addEventListener('click', (event) => {
       event.preventDefault();
 
       // On remplace les textes de la fenêtre par les informations du musée.
@@ -63,19 +60,30 @@ function renderMuseums(museums) {
       museumCity.textContent = museum.Ville;
       museumDepartment.textContent = museum.Departement;
 
-      // On ouvre la fenêtre modale.
       imageDialog.showModal();
     });
 
     // On crée un élément pour permettre d'ajouter le musée aux favoris.
-    const favoris = document.createElement('span');
-    favoris.textContent = "Ajouter au favoris";
-    favoris.classList.add('favoris'); 
+    const favoris = document.createElement('button');
+    favoris.textContent = 'Ajouter aux favoris';
+    favoris.classList.add('favoris');
+    favoris.setAttribute('aria-pressed', 'false');
+    favoris.addEventListener('click', () => {
+      if (item.classList.contains('favoris-actifs')) {
+        item.classList.remove('favoris-actifs');
+        favoris.textContent = 'Ajouter aux favoris';
+        favoris.setAttribute('aria-pressed', 'false');
+      } else {
+        item.classList.add('favoris-actifs');
+        favoris.textContent = 'Retirer des favoris';
+        favoris.setAttribute('aria-pressed', 'true');
+      }
+    });
 
-    // On ajoute le lien dans la ligne, puis la ligne dans la liste.
-    item.append(imageLink);
-    list.append(item);
+    // Le nom est cliquable, la ville reste affichée à côté.
+    item.append(museumLink);
     item.append(favoris);
+    list.append(item);
   }
 }
 
@@ -112,8 +120,19 @@ function handleSearchSubmit(event) {
   updateSearch();
 }
 
+// Cette fonction efface la recherche et réaffiche tous les musées.
+function handleClearSearch() {
+  searchInput.value = '';
+  departmentSelect.value = '';
+  updateSearch();
+  searchInput.focus();
+}
+
 // Lors de l'envoi du formulaire, on appelle la fonction de recherche.
 searchForm.addEventListener('submit', handleSearchSubmit);
+
+// Lors du clic sur Effacer, on réinitialise la recherche.
+clearSearchButton.addEventListener('click', handleClearSearch);
 
 // Lors du changement de département, on appelle la fonction correspondante.
 departmentSelect.addEventListener('change', handleDepartmentChange);
