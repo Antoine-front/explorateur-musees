@@ -5,7 +5,6 @@
   box-sizing: border-box;
 }
 
-
 :root {
   --couleur-texte: #1c1e21;
   --couleur-fond: #ffffff;
@@ -18,7 +17,6 @@
   --espace-3: 1.5rem;
 }
 
-
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -26,7 +24,6 @@ body {
   color: var(--couleur-texte);
   background: var(--couleur-fond);
 }
-
 
 .entete,
 .contenu,
@@ -36,11 +33,9 @@ body {
   padding: var(--espace-2);
 }
 
-
 .entete h1 {
   margin-bottom: 0;
 }
-
 
 .recherche label {
   display: block;
@@ -48,12 +43,10 @@ body {
   margin-bottom: var(--espace-1);
 }
 
-
 .recherche-ligne {
   display: flex;
   gap: var(--espace-1);
 }
-
 
 .recherche input {
   flex: 1;
@@ -64,7 +57,6 @@ body {
   border-radius: 6px;
 }
 
-
 button {
   padding: var(--espace-1) var(--espace-2);
   font: inherit;
@@ -74,7 +66,6 @@ button {
   border-radius: 6px;
   cursor: pointer;
 }
-
 
 button:focus-visible,
 input:focus-visible {
@@ -95,7 +86,6 @@ input:focus-visible {
   background: var(--couleur-accent);
 }
 
-
 .erreur {
   min-height: 1.5em;
   margin: 0;
@@ -103,17 +93,26 @@ input:focus-visible {
   font-weight: 700;
 }
 
+/* L'état du chargement : un message bien visible */
+.etat {
+  /* de l'espace autour du texte */
+  padding: var(--espace-2);
+  /* en gras */
+  font-weight: 700;
+  /* Un fond gris clair */
+  background: var(--couleur-surface);
+  /* Un trait bleu à gauche */
+  border-left: 4px solid var(--couleur-accent);
+}
 
 .resume {
   font-weight: 700;
 }
 
-
 .liste {
   padding: 0;
   list-style: none;
 }
-
 
 .liste li {
   display: flex;
@@ -122,7 +121,6 @@ input:focus-visible {
   padding: var(--espace-1) 0;
   border-bottom: 1px solid var(--couleur-bordure);
 }
-
 
 .liste li button {
   width: 100%;
@@ -142,7 +140,6 @@ input:focus-visible {
   color:white
 }
 
-
 .detail:not(:empty) {
   margin-top: var(--espace-3);
   padding: var(--espace-2);
@@ -150,11 +147,9 @@ input:focus-visible {
   border-left: 4px solid var(--couleur-accent);
 }
 
-
 .pied {
   font-size: 0.9rem;
 }
-
 
 /*Liste des musées*/
 a {
@@ -165,18 +160,15 @@ a {
   text-decoration: none;
 }
 
-
 a:hover{
   background-color: #a3b6d3;
   transition: background-color 0.3s;
 }
 
-
 a:focus-visible{
   outline: 3px solid #76a7eb;   
   outline-offset: 3px;
 }
-
 
 /*En-tete qui se glisse*/
 .entete{
@@ -185,7 +177,6 @@ a:focus-visible{
   top: 0;
   z-index: 1;
 }
-
 
 /*Liste déroulante*/
 #departement{
