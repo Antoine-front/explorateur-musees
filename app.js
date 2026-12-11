@@ -3,7 +3,7 @@
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 // import { MUSEUMS } from './data/musees-bretagne.js';
 // api.js construit l'adresse de la requête
-import { buildMuseunsUrl } from './api.js';
+import { buildMuseumsUrl } from './api.js';
 // loading.js demande les musées à cette adresse
 import { loadMuseums } from './loading.js'
 import { searchMuseums, filterByDepartment, museumLabel } from './logic.js';
@@ -156,7 +156,7 @@ async function start() {
   // try : si la requête échoue, on saute au catch
   try {
     // await : on attend les musées, sans bloquer la page
-    const received = await loadMuseums(buildMuseunsUrl());
+    const received = await loadMuseums(buildMuseumsUrl());
     // null : le serveur a répondu par une erreur
     if (received === null) {
       // Un message clair pour le visiteur
