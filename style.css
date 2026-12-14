@@ -5,6 +5,7 @@
   box-sizing: border-box;
 }
 
+
 :root {
   --couleur-texte: #1c1e21;
   --couleur-fond: #ffffff;
@@ -17,6 +18,7 @@
   --espace-3: 1.5rem;
 }
 
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -24,6 +26,7 @@ body {
   color: var(--couleur-texte);
   background: var(--couleur-fond);
 }
+
 
 .entete,
 .contenu,
@@ -33,21 +36,25 @@ body {
   padding: var(--espace-2);
 }
 
+
 .entete h1 {
   margin-bottom: 0;
 }
 
+/*Titre barre de recherche*/
 .recherche label {
   display: block;
   font-weight: 700;
   margin-bottom: var(--espace-1);
 }
 
+/*Ligne de recherche*/
 .recherche-ligne {
   display: flex;
   gap: var(--espace-1);
 }
 
+/*Recherche dans la barre de recherche*/
 .recherche input {
   flex: 1;
   min-width: 0;
@@ -57,6 +64,7 @@ body {
   border-radius: 6px;
 }
 
+/*Bouton musée de ..*/
 button {
   padding: var(--espace-1) var(--espace-2);
   font: inherit;
@@ -67,12 +75,14 @@ button {
   cursor: pointer;
 }
 
+/*Contour bleu barre de saisie*/
 button:focus-visible,
 input:focus-visible {
   outline: 3px solid var(--couleur-accent);
   outline-offset: 2px;
 }
 
+/*Effacement de la recherche*/
 .effacer-recherche {
   display: block;
   margin: 0 0 var(--espace-3);
@@ -81,11 +91,13 @@ input:focus-visible {
   border-color: var(--couleur-accent);
 }
 
+/*Effacement bouton recherche*/
 .effacer-recherche:hover {
   color: var(--couleur-fond);
   background: var(--couleur-accent);
 }
 
+/*Texte erreur en rouge*/
 .erreur {
   min-height: 1.5em;
   margin: 0;
@@ -93,27 +105,27 @@ input:focus-visible {
   font-weight: 700;
 }
 
-/* L'état du chargement : un message bien visible */
+
+/*état de chargement : chargement en cours*/
 .etat {
-  /* de l'espace autour du texte */
   padding: var(--espace-2);
-  /* en gras */
   font-weight: 700;
-  /* Un fond gris clair */
   background: var(--couleur-surface);
-  /* Un trait bleu à gauche */
   border-left: 4px solid var(--couleur-accent);
 }
 
+/*liste des musées en gras*/
 .resume {
   font-weight: 700;
 }
 
+/*liste des musées*/
 .liste {
   padding: 0;
   list-style: none;
 }
 
+/*Liste des musées espacement*/
 .liste li {
   display: flex;
   align-items: center;
@@ -122,6 +134,7 @@ input:focus-visible {
   border-bottom: 1px solid var(--couleur-bordure);
 }
 
+/*Liste des musées espacement du bouton*/
 .liste li button {
   width: 100%;
   text-align: left;
@@ -130,6 +143,7 @@ input:focus-visible {
   border-color: var(--couleur-surface);
 }
 
+/*Couleur du bouton favoris*/
 .liste li .favoris {
   width: auto;
   flex: 0 0 auto;
@@ -140,6 +154,7 @@ input:focus-visible {
   color:white
 }
 
+/*Mise en page de chargement en cours*/
 .detail:not(:empty) {
   margin-top: var(--espace-3);
   padding: var(--espace-2);
@@ -147,9 +162,11 @@ input:focus-visible {
   border-left: 4px solid var(--couleur-accent);
 }
 
+/*Footer taille du texte*/
 .pied {
   font-size: 0.9rem;
 }
+
 
 /*Liste des musées*/
 a {
@@ -160,15 +177,18 @@ a {
   text-decoration: none;
 }
 
+/*Le hover de la liste des musées*/
 a:hover{
   background-color: #a3b6d3;
   transition: background-color 0.3s;
 }
 
+/*Bordure de la tabulation*/
 a:focus-visible{
   outline: 3px solid #76a7eb;   
   outline-offset: 3px;
 }
+
 
 /*En-tete qui se glisse*/
 .entete{
@@ -179,9 +199,56 @@ a:focus-visible{
 }
 
 /*Liste déroulante*/
+select,
+::picker(select) {
+  appearance: base-select;
+  border: 1px solid var(--couleur-accent);
+}
+
 #departement{
   font-size: 17px;
   border-radius: 5px;
-  font-weight: bold;
-  background-color: rgb(233, 227, 227);
+  cursor: pointer;
+  background-color: var(--couleur-fond);
+  border: 1px solid var(--couleur-accent);
+}
+
+/*hover de la liste déroulante*/
+#departement:hover{
+  background-color: #d9d9dd;
+}
+
+/*Image du bouton*/
+.image-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/*media query dekstop*/
+@media (width: min(90vw, 42rem)){
+  .image-dialog{
+     max-height: 90vh;
+  overflow: auto;
+  }
+}
+
+/*Liste déroulante*/
+select,
+::picker(select) {
+  appearance: base-select;
+  border: 1px solid var(--couleur-accent);
+  border-radius: 5px;
+}
+
+
+#departement{
+  font-size: 17px;
+  border-radius: 5px;
+  /* font-weight: bold; */
+  cursor: pointer;
+  background-color: var(--couleur-fond);
+  border: 1px solid var(--couleur-accent);
 }
