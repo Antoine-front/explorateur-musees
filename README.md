@@ -1,7 +1,7 @@
 # Brittany museums explorer
 
 ## Lien du site web 
-http://127.0.0.1:3000/index.html?vscode-livepreview=true
+https://antoine-front.github.io/explorateur-musees/
 
 ## What it does
 A page to browse the museums of Brittany: search by name or city,
