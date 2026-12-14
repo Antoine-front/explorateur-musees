@@ -1,6 +1,6 @@
 # Brittany museums explorer
 
-## Lien du site web 
+## Link to the website
 https://antoine-front.github.io/explorateur-musees/
 
 ## What it does
