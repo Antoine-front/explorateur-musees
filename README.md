@@ -1,5 +1,8 @@
 # Brittany museums explorer
 
+## Lien du site web 
+http://127.0.0.1:3000/index.html?vscode-livepreview=true
+
 ## What it does
 A page to browse the museums of Brittany: search by name or city,
 open the details of a museum. The data comes from an open API.
@@ -34,6 +37,3 @@ node --test projet-1.defi.test.js
 
 ## AI usage
 (tools used and what for, or "none")
-
-## Lien du site web 
-http://127.0.0.1:3000/index.html?vscode-livepreview=true
