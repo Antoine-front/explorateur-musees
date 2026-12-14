@@ -34,3 +34,6 @@ node --test projet-1.defi.test.js
 
 ## AI usage
 (tools used and what for, or "none")
+
+## Lien du site web 
+http://127.0.0.1:3000/index.html?vscode-livepreview=true
