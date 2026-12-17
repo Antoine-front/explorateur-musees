@@ -14,6 +14,7 @@ The visitor's favorites are stored in their browser (localStorage), without requ
 - US-2: search by name or city
 - US-3: details of a museum, usable with the keyboard
 - US-4: live data from the API, with a clear message if it fails
+- US-7: Favorites remain after a reload.
 
 ## Screenshots
 ![Desktop view, 1280 px](captures/web.png)

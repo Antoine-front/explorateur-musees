@@ -20,6 +20,7 @@ let museums = [];
 // US-7 : au chargement, les favoris enregistrés
 let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
 
+
 // On récupère les éléments HTML qui afficheront les résultats et les informations.
 const summary = document.querySelector('#resume');
 const list = document.querySelector('#liste');
@@ -92,23 +93,35 @@ function renderMuseums(found) {
     });
 
 
-    // On crée un élément pour permettre d'ajouter le musée aux favoris.
+      // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
-    favoris.textContent = 'Ajouter aux favoris';
     favoris.classList.add('favoris');
-    favoris.setAttribute('aria-pressed', 'false');
+   // on vérifie si ce musée est déjà dans favorites
+    if (favorites.includes(museum.Identifiant)) {
+      item.classList.add('favoris-actifs');
+      favoris.textContent = 'Retirer des favoris';
+      favoris.setAttribute('aria-pressed', 'true');
+    } else {
+      favoris.textContent = 'Ajouter aux favoris';
+      favoris.setAttribute('aria-pressed', 'false');
+    }
     favoris.addEventListener('click', () => {
       if (item.classList.contains('favoris-actifs')) {
+      // on enlève l'identifiant du tableau favorites
+        favorites = favorites.filter((id) => id !== museum.Identifiant);
         item.classList.remove('favoris-actifs');
         favoris.textContent = 'Ajouter aux favoris';
         favoris.setAttribute('aria-pressed', 'false');
       } else {
+      // on ajoute l'identifiant au tableau favorites
+        favorites = [...favorites, museum.Identifiant];
         item.classList.add('favoris-actifs');
         favoris.textContent = 'Retirer des favoris';
         favoris.setAttribute('aria-pressed', 'true');
       }
+      // US-7 : le tableau en JSON, rangé sous la clé du projet
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
     });
-
 
     // Le nom est cliquable, la ville reste affichée à côté.
     item.append(museumLink);
