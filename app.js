@@ -9,9 +9,16 @@ import { loadMuseums } from './loading.js'
 import { searchMuseums, filterByDepartment, museumLabel } from './logic.js';
 
 
+// favorites.js relit les favoris enregistrés (US-7)
+import { FAVORITES_KEY, readFavorites } from './favorites.js';
+
+
+
 // Le tableau des musées : vide avant la réponse
 let museums = [];
 
+// US-7 : au chargement, les favoris enregistrés
+let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
 
 // On récupère les éléments HTML qui afficheront les résultats et les informations.
 const summary = document.querySelector('#resume');

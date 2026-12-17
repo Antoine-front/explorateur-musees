@@ -7,6 +7,8 @@ https://antoine-front.github.io/explorateur-musees/
 A page to browse the museums of Brittany: search by name or city,
 open the details of a museum. The data comes from an open API.
 
+The visitor's favorites are stored in their browser (localStorage), without requiring an account and without sending any data to a server.
+
 ## Features
 - US-1: list of museums (name and city), with a summary
 - US-2: search by name or city
