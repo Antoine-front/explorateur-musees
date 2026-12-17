@@ -5,7 +5,7 @@
 // api.js construit l'adresse de la requête
 import { buildMuseumsUrl } from './api.js';
 // loading.js demande les musées à cette adresse
-import { loadMuseums } from './loading.js'
+import { loadMuseums } from './loading.js';
 import { searchMuseums, filterByDepartment, museumLabel } from './logic.js';
 
 
@@ -34,8 +34,15 @@ const museumName = document.querySelector('#museum-name');
 const museumCity = document.querySelector('#museum-city');
 const museumDepartment = document.querySelector('#museum-department');
 // Le paragraphe qui dit où en est le chargement
-const stateBox = document.querySelector('#etat')
+const stateBox = document.querySelector('#etat');
+const favoritesText = document.querySelector('#favoris');
 
+
+function renderFavoritesCount() {
+  const numberOfFavorites = favorites.length;
+  const favoritesWord = numberOfFavorites > 1 ? 'favoris' : 'favori';
+  favoritesText.textContent = `${numberOfFavorites} ${favoritesWord}`;
+}
 
 // Cette fonction affiche dans la page la liste des musées reçue.
 function renderMuseums(found) {
@@ -55,7 +62,8 @@ function renderMuseums(found) {
 
 
   // On écrit le résumé dans l'élément prévu à cet effet.
-  summary.textContent = `${numberOfMuseums} ${museumWord} sur 34`;
+  summary.textContent = `${numberOfMuseums} ${museumWord} sur ${museums.length}`;
+  renderFavoritesCount();
 
 
   // On affiche un message si aucun musée ne correspond.
@@ -95,7 +103,8 @@ function renderMuseums(found) {
 
       // On crée un élément pour permettre d'ajouter le musée aux favoris.
     const favoris = document.createElement('button');
-    favoris.classList.add('favoris');
+      favoris.type = 'button';
+      favoris.classList.add('favoris');
    // on vérifie si ce musée est déjà dans favorites
     if (favorites.includes(museum.Identifiant)) {
       item.classList.add('favoris-actifs');
@@ -121,6 +130,7 @@ function renderMuseums(found) {
       }
       // US-7 : le tableau en JSON, rangé sous la clé du projet
       localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+      renderFavoritesCount();
     });
 
     // Le nom est cliquable, la ville reste affichée à côté.
@@ -213,7 +223,7 @@ async function start() {
       return;
     }
     // On garde les musées reçus
-    museums = received
+    museums = received;
     // L'état succès : le message disparaît
     stateBox.hidden = true;
     // La liste, avec les musées reçus

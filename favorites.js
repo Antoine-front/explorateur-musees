@@ -12,7 +12,6 @@ export const FAVORITES_KEY = 'explorateur-musees-favoris';
 // et [] si le texte n'est pas du JSON (try / catch).
 // (Écrite avec le groupe, pendant le pas à pas.)
 export function readFavorites(text) {
-  // TODO: replace the line below with your code.
   // Rien d'enregistré : getItem a renvoyé null
   if (text === null) {
     // Un tableau vide : aucun favori
